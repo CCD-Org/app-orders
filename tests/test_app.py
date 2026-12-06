@@ -19,5 +19,12 @@ class AppTest(unittest.TestCase):
             app.get_order("ORD-0")
 
 
+    def test_reorder_creates_new_order(self):
+        o = app.reorder("ORD-1001")
+        self.assertNotEqual(o["id"], "ORD-1001")
+        self.assertEqual((o["status"], o["reorderOf"], o["total"]), ("new", "ORD-1001", 98.0))
+        self.assertEqual(app.get_order(o["id"])["customer"], "C-1")
+
+
 if __name__ == "__main__":
     unittest.main()
