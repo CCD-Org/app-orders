@@ -20,5 +20,14 @@ def get_order(order_id: str) -> dict:
     return {"id": order_id, **order, "total": total}
 
 
+def reorder(order_id: str) -> dict:
+    """Operacja reorder (api.json) - CCD2-7. Nowe zamowienie z pozycjami poprzedniego (status new)."""
+    src = ORDERS[order_id]
+    new_id = f"ORD-{max(int(k.split('-')[1]) for k in ORDERS) + 1}"
+    ORDERS[new_id] = {"customer": src["customer"], "items": [dict(i) for i in src["items"]], "status": "new",
+                      "reorderOf": order_id}
+    return get_order(new_id)
+
+
 if __name__ == "__main__":
     print(get_order("ORD-1001"))
