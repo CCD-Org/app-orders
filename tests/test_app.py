@@ -26,5 +26,10 @@ class AppTest(unittest.TestCase):
         self.assertEqual(app.get_order(o["id"])["customer"], "C-1")
 
 
+    def test_mark_invoiced(self):
+        o = app.mark_invoiced("ORD-1002", "FV/1002")
+        self.assertEqual((o["status"], o["invoice"]), ("invoiced", "FV/1002"))
+
+
 if __name__ == "__main__":
     unittest.main()

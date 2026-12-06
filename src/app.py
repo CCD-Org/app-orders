@@ -29,5 +29,11 @@ def reorder(order_id: str) -> dict:
     return get_order(new_id)
 
 
+def mark_invoiced(order_id: str, invoice_number: str) -> dict:
+    """Operacja markInvoiced (api.json) - CCD2-8. Wolana przez app-billing po wyslaniu faktury."""
+    ORDERS[order_id].update({"invoice": invoice_number, "status": "invoiced"})
+    return get_order(order_id)
+
+
 if __name__ == "__main__":
     print(get_order("ORD-1001"))
